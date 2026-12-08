@@ -1,0 +1,7 @@
+{
+    "type": "Banned",
+    "payload": {
+        "reason": "Too annoying",
+        "duration": "69 seconds"
+    }
+}
