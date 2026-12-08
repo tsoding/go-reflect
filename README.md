@@ -1,7 +1,9 @@
 # Type Reflections in Go
 
 <p align=center>
-  [<img src="./thumbnail.png" width=400>][1]
+  <a href="https://www.youtube.com/watch?v=CbqFlqdesH">
+    <img src="./thumbnail.png" width=400>
+  </a>
 </p>
 
 Notes from the [Type Reflections in Go][1] session.
