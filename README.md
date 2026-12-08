@@ -1,7 +1,7 @@
 # Type Reflections in Go
 
 <p align=center>
-  <a href="https://www.youtube.com/watch?v=CbqFlqdesH">
+  <a href="https://www.youtube.com/watch?v=CbqFlqdesH0">
     <img src="./thumbnail.png" width=400>
   </a>
 </p>
