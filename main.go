@@ -32,6 +32,10 @@ type Banned struct {
 	Payload Payload `json:"payload"`
 }
 
+type ListOfThings struct {
+	List []string `json:"list"`
+}
+
 func mapGenericToTyped(data any, v any) {
 	mapGenericToTypedInternal(data, reflect.ValueOf(v))
 }
@@ -69,14 +73,27 @@ func mapGenericToTypedInternal(data any, rv reflect.Value) {
 		return
 	}
 
+	if rv.Kind() == reflect.Slice {
+		dataSlice, ok := data.(Array)
+		if !ok {
+			return
+		}
+		for i := range dataSlice {
+			elem := reflect.New(rv.Type().Elem());
+			mapGenericToTypedInternal(dataSlice[i], elem)
+			rv.Set(reflect.Append(rv, elem.Elem()))
+		}
+		return
+	}
+
 	panic(fmt.Sprintf("TODO: %v", rv.Kind()))
 }
 
 type Object = map[string]any
-type Array []any
+type Array = []interface{}
 
 func main() {
-	bytes, err := ioutil.ReadFile("message3.json");
+	bytes, err := ioutil.ReadFile("message4.json");
 	if err != nil {
 		panic(err);
 	}
@@ -87,6 +104,8 @@ func main() {
 	}
 
 	typ := getTypeField(ast)
+
+	fmt.Printf("%#v\n", ast);
 
 	if typ == "Message" {
 		var message Message
@@ -106,6 +125,14 @@ func main() {
 		fmt.Printf("banned = %#v", banned)
 		return
 	}
+	if typ == "ListOfThings" {
+		var listOfThings ListOfThings
+		mapGenericToTyped(ast, &listOfThings)
+		fmt.Printf("listOfThings = %#v", listOfThings)
+		return
+	}
+
+	panic(fmt.Sprintf("Unknown message type \"%v\"", typ))
 }
 
 func getTypeField(a any) string {
